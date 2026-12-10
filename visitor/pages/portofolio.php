@@ -1,13 +1,10 @@
 <section id="portfolio" class="portfolio section">
-    <!-- Section Title -->
     <div class="container section-title" data-aos="fade-up">
-        <h2>Portfolio</h2>
+        <h2>Tentang saya👩🏻‍💻</h2>
         <p>
-            Necessitatibus eius consequatur ex aliquid fuga eum quidem sint
-            consectetur velit
+            Dokumentasi kegiatan dan sertifikat/ijazah yang telah diikuti selama masa sekolah.
         </p>
     </div>
-    <!-- End Section Title -->
 
     <div class="container">
         <div
@@ -15,311 +12,63 @@
             data-default-filter="*"
             data-layout="masonry"
             data-sort="original-order">
+            
             <ul
                 class="portfolio-filters isotope-filters"
                 data-aos="fade-up"
                 data-aos-delay="100">
                 <li data-filter="*" class="filter-active">All</li>
-                <li data-filter=".filter-app">App</li>
-                <li data-filter=".filter-product">Product</li>
-                <li data-filter=".filter-branding">Branding</li>
-                <li data-filter=".filter-books">Books</li>
+                <li data-filter=".filter-app">Kegiatan</li>
+                <li data-filter=".filter-product">Sertifikat &amp; Ijazah</li>
+                <li data-filter=".filter-branding">Organisasi</li>
+                <li data-filter=".filter-books">Dokumen</li>
             </ul>
-            <!-- End Portfolio Filters -->
 
+            <?php
+            include 'visitor/database/connection.php';
+            $data = mysqli_query($conn, "SELECT * FROM portofolio_section");
+            ?>
+
+            <!-- Pembungkus ROW diletakkan DI LUAR while agar gambar berjejer ke samping -->
             <div
                 class="row gy-4 isotope-container"
                 data-aos="fade-up"
                 data-aos-delay="200">
-                <div
-                    class="col-lg-4 col-md-6 portfolio-item isotope-item filter-app">
-                    <div class="portfolio-content h-100">
-                        <img
-                            src="visitor/template/assets/img/portfolio/app-1.jpg"
-                            class="img-fluid"
-                            alt="" />
-                        <div class="portfolio-info">
-                            <h4>App 1</h4>
-                            <p>Lorem ipsum, dolor sit amet consectetur</p>
-                            <a
-                                href="visitor/template/assets/img/portfolio/app-1.jpg"
-                                title="App 1"
-                                data-gallery="portfolio-gallery-app"
-                                class="glightbox preview-link"><i class="bi bi-zoom-in"></i></a>
-                            <a
-                                href="portfolio-details.html"
-                                title="More Details"
-                                class="details-link"><i class="bi bi-link-45deg"></i></a>
-                        </div>
-                    </div>
-                </div>
-                <!-- End Portfolio Item -->
+                
+                <?php while ($row = mysqli_fetch_assoc($data)) : ?>
+                    <?php 
+                    // Menyesuaikan nama kolom database (sesuaikan jika nama kolom di tabelmu berbeda)
+                    $gambar    = htmlspecialchars($row['gambar']);
+                    $judul     = htmlspecialchars($row['judul'] ?? 'Kegiatan Paskibra');
+                    $deskripsi = htmlspecialchars($row['deskripsi'] ?? 'Dokumentasi kegiatan bersama anggota Paskibra');
+                    $kategori  = htmlspecialchars($row['kategori'] ?? 'filter-app'); // contoh isi di DB: filter-app atau filter-product
+                    ?>
 
-                <div
-                    class="col-lg-4 col-md-6 portfolio-item isotope-item filter-product">
-                    <div class="portfolio-content h-100">
-                        <img
-                            src="visitor/template/assets/img/portfolio/product-1.jpg"
-                            class="img-fluid"
-                            alt="" />
-                        <div class="portfolio-info">
-                            <h4>Product 1</h4>
-                            <p>Lorem ipsum, dolor sit amet consectetur</p>
-                            <a
-                                href="visitor/template/assets/img/portfolio/product-1.jpg"
-                                title="Product 1"
-                                data-gallery="portfolio-gallery-product"
-                                class="glightbox preview-link"><i class="bi bi-zoom-in"></i></a>
-                            <a
-                                href="portfolio-details.html"
-                                title="More Details"
-                                class="details-link"><i class="bi bi-link-45deg"></i></a>
+                    <div class="col-lg-4 col-md-6 portfolio-item isotope-item <?= $kategori ?>">
+                        <div class="portfolio-content h-100">
+                            <img
+                                src="admin/asset/img/<?= $gambar ?>"
+                                class="img-fluid"
+                                alt="<?= $judul ?>" />
+                            <div class="portfolio-info">
+                                <h4><?= $judul ?></h4>
+                                <p><?= $deskripsi ?></p>
+                                <!-- Link zoom diarahkan ke gambar yang sama dari database -->
+                                <a
+                                    href="admin/asset/img/<?= $gambar ?>"
+                                    title="<?= $judul ?>"
+                                    data-gallery="portfolio-gallery-app"
+                                    class="glightbox preview-link"><i class="bi bi-zoom-in"></i></a>
+                                <a
+                                    href="portfolio-details.php?id=<?= $row['id'] ?? '' ?>"
+                                    title="More Details"
+                                    class="details-link"><i class="bi bi-link-45deg"></i></a>
+                            </div>
                         </div>
                     </div>
-                </div>
-                <!-- End Portfolio Item -->
+                <?php endwhile; ?>
 
-                <div
-                    class="col-lg-4 col-md-6 portfolio-item isotope-item filter-branding">
-                    <div class="portfolio-content h-100">
-                        <img
-                            src="visitor/template/assets/img/portfolio/branding-1.jpg"
-                            class="img-fluid"
-                            alt="" />
-                        <div class="portfolio-info">
-                            <h4>Branding 1</h4>
-                            <p>Lorem ipsum, dolor sit amet consectetur</p>
-                            <a
-                                href="visitor/template/assets/img/portfolio/branding-1.jpg"
-                                title="Branding 1"
-                                data-gallery="portfolio-gallery-branding"
-                                class="glightbox preview-link"><i class="bi bi-zoom-in"></i></a>
-                            <a
-                                href="portfolio-details.html"
-                                title="More Details"
-                                class="details-link"><i class="bi bi-link-45deg"></i></a>
-                        </div>
-                    </div>
-                </div>
-                <!-- End Portfolio Item -->
-
-                <div
-                    class="col-lg-4 col-md-6 portfolio-item isotope-item filter-books">
-                    <div class="portfolio-content h-100">
-                        <img
-                            src="visitor/template/assets/img/portfolio/books-1.jpg"
-                            class="img-fluid"
-                            alt="" />
-                        <div class="portfolio-info">
-                            <h4>Books 1</h4>
-                            <p>Lorem ipsum, dolor sit amet consectetur</p>
-                            <a
-                                href="visitor/template/assets/img/portfolio/books-1.jpg"
-                                title="Branding 1"
-                                data-gallery="portfolio-gallery-book"
-                                class="glightbox preview-link"><i class="bi bi-zoom-in"></i></a>
-                            <a
-                                href="portfolio-details.html"
-                                title="More Details"
-                                class="details-link"><i class="bi bi-link-45deg"></i></a>
-                        </div>
-                    </div>
-                </div>
-                <!-- End Portfolio Item -->
-
-                <div
-                    class="col-lg-4 col-md-6 portfolio-item isotope-item filter-app">
-                    <div class="portfolio-content h-100">
-                        <img
-                            src="visitor/template/assets/img/portfolio/app-2.jpg"
-                            class="img-fluid"
-                            alt="" />
-                        <div class="portfolio-info">
-                            <h4>App 2</h4>
-                            <p>Lorem ipsum, dolor sit amet consectetur</p>
-                            <a
-                                href="visitor/template/assets/img/portfolio/app-2.jpg"
-                                title="App 2"
-                                data-gallery="portfolio-gallery-app"
-                                class="glightbox preview-link"><i class="bi bi-zoom-in"></i></a>
-                            <a
-                                href="portfolio-details.html"
-                                title="More Details"
-                                class="details-link"><i class="bi bi-link-45deg"></i></a>
-                        </div>
-                    </div>
-                </div>
-                <!-- End Portfolio Item -->
-
-                <div
-                    class="col-lg-4 col-md-6 portfolio-item isotope-item filter-product">
-                    <div class="portfolio-content h-100">
-                        <img
-                            src="visitor/template/assets/img/portfolio/product-2.jpg"
-                            class="img-fluid"
-                            alt="" />
-                        <div class="portfolio-info">
-                            <h4>Product 2</h4>
-                            <p>Lorem ipsum, dolor sit amet consectetur</p>
-                            <a
-                                href="visitor/template/assets/img/portfolio/product-2.jpg"
-                                title="Product 2"
-                                data-gallery="portfolio-gallery-product"
-                                class="glightbox preview-link"><i class="bi bi-zoom-in"></i></a>
-                            <a
-                                href="portfolio-details.html"
-                                title="More Details"
-                                class="details-link"><i class="bi bi-link-45deg"></i></a>
-                        </div>
-                    </div>
-                </div>
-                <!-- End Portfolio Item -->
-
-                <div
-                    class="col-lg-4 col-md-6 portfolio-item isotope-item filter-branding">
-                    <div class="portfolio-content h-100">
-                        <img
-                            src="visitor/template/assets/img/portfolio/branding-2.jpg"
-                            class="img-fluid"
-                            alt="" />
-                        <div class="portfolio-info">
-                            <h4>Branding 2</h4>
-                            <p>Lorem ipsum, dolor sit amet consectetur</p>
-                            <a
-                                href="visitor/template/assets/img/portfolio/branding-2.jpg"
-                                title="Branding 2"
-                                data-gallery="portfolio-gallery-branding"
-                                class="glightbox preview-link"><i class="bi bi-zoom-in"></i></a>
-                            <a
-                                href="portfolio-details.html"
-                                title="More Details"
-                                class="details-link"><i class="bi bi-link-45deg"></i></a>
-                        </div>
-                    </div>
-                </div>
-                <!-- End Portfolio Item -->
-
-                <div
-                    class="col-lg-4 col-md-6 portfolio-item isotope-item filter-books">
-                    <div class="portfolio-content h-100">
-                        <img
-                            src="visitor/template/assets/img/portfolio/books-2.jpg"
-                            class="img-fluid"
-                            alt="" />
-                        <div class="portfolio-info">
-                            <h4>Books 2</h4>
-                            <p>Lorem ipsum, dolor sit amet consectetur</p>
-                            <a
-                                href="visitor/template/assets/img/portfolio/books-2.jpg"
-                                title="Branding 2"
-                                data-gallery="portfolio-gallery-book"
-                                class="glightbox preview-link"><i class="bi bi-zoom-in"></i></a>
-                            <a
-                                href="portfolio-details.html"
-                                title="More Details"
-                                class="details-link"><i class="bi bi-link-45deg"></i></a>
-                        </div>
-                    </div>
-                </div>
-                <!-- End Portfolio Item -->
-
-                <div
-                    class="col-lg-4 col-md-6 portfolio-item isotope-item filter-app">
-                    <div class="portfolio-content h-100">
-                        <img
-                            src="visitor/template/assets/img/portfolio/app-3.jpg"
-                            class="img-fluid"
-                            alt="" />
-                        <div class="portfolio-info">
-                            <h4>App 3</h4>
-                            <p>Lorem ipsum, dolor sit amet consectetur</p>
-                            <a
-                                href="visitor/template/assets/img/portfolio/app-3.jpg"
-                                title="App 3"
-                                data-gallery="portfolio-gallery-app"
-                                class="glightbox preview-link"><i class="bi bi-zoom-in"></i></a>
-                            <a
-                                href="portfolio-details.html"
-                                title="More Details"
-                                class="details-link"><i class="bi bi-link-45deg"></i></a>
-                        </div>
-                    </div>
-                </div>
-                <!-- End Portfolio Item -->
-
-                <div
-                    class="col-lg-4 col-md-6 portfolio-item isotope-item filter-product">
-                    <div class="portfolio-content h-100">
-                        <img
-                            src="visitor/template/assets/img/portfolio/product-3.jpg"
-                            class="img-fluid"
-                            alt="" />
-                        <div class="portfolio-info">
-                            <h4>Product 3</h4>
-                            <p>Lorem ipsum, dolor sit amet consectetur</p>
-                            <a
-                                href="visitor/template/assets/img/portfolio/product-3.jpg"
-                                title="Product 3"
-                                data-gallery="portfolio-gallery-product"
-                                class="glightbox preview-link"><i class="bi bi-zoom-in"></i></a>
-                            <a
-                                href="portfolio-details.html"
-                                title="More Details"
-                                class="details-link"><i class="bi bi-link-45deg"></i></a>
-                        </div>
-                    </div>
-                </div>
-                <!-- End Portfolio Item -->
-
-                <div
-                    class="col-lg-4 col-md-6 portfolio-item isotope-item filter-branding">
-                    <div class="portfolio-content h-100">
-                        <img
-                            src="visitor/template/assets/img/portfolio/branding-3.jpg"
-                            class="img-fluid"
-                            alt="" />
-                        <div class="portfolio-info">
-                            <h4>Branding 3</h4>
-                            <p>Lorem ipsum, dolor sit amet consectetur</p>
-                            <a
-                                href="visitor/template/assets/img/portfolio/branding-3.jpg"
-                                title="Branding 2"
-                                data-gallery="portfolio-gallery-branding"
-                                class="glightbox preview-link"><i class="bi bi-zoom-in"></i></a>
-                            <a
-                                href="portfolio-details.html"
-                                title="More Details"
-                                class="details-link"><i class="bi bi-link-45deg"></i></a>
-                        </div>
-                    </div>
-                </div>
-                <!-- End Portfolio Item -->
-
-                <div
-                    class="col-lg-4 col-md-6 portfolio-item isotope-item filter-books">
-                    <div class="portfolio-content h-100">
-                        <img
-                            src="visitor/template/assets/img/portfolio/books-3.jpg"
-                            class="img-fluid"
-                            alt="" />
-                        <div class="portfolio-info">
-                            <h4>Books 3</h4>
-                            <p>Lorem ipsum, dolor sit amet consectetur</p>
-                            <a
-                                href="visitor/template/assets/img/portfolio/books-3.jpg"
-                                title="Branding 3"
-                                data-gallery="portfolio-gallery-book"
-                                class="glightbox preview-link"><i class="bi bi-zoom-in"></i></a>
-                            <a
-                                href="portfolio-details.html"
-                                title="More Details"
-                                class="details-link"><i class="bi bi-link-45deg"></i></a>
-                        </div>
-                    </div>
-                </div>
-                <!-- End Portfolio Item -->
-            </div>
-            <!-- End Portfolio Container -->
+            </div><!-- End Portfolio Container -->
         </div>
     </div>
 </section>
