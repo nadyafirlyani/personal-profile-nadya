@@ -1,3 +1,12 @@
+<?php
+session_start();
+
+// proteksi halama jika belum login akn otomatis ke halaman login
+if (!isset($_SESSION['login'])) {
+    header("location: pages/login/index.php");
+    exit();
+}
+?>
 <!DOCTYPE html>
 <html lang="en">
 
@@ -26,40 +35,44 @@
                         include 'pages/dashboard.php';
                         // menahan unlimited looping
                         break;
-                        // About page
-                        case 'about':
-                            include 'pages/about/about.php';
-                            break;
-                            case 'about-tambah' :
-                                include 'pages/about/tambah.php';
-                                break;
-                                case 'about_update' :
-                                include 'pages/about/update.php';
-                                break;
-                          //contact page
-                          case 'contact' :
-                            include 'pages/contact/contact.php';
-                            break;  
-                            // hero page
-                            case 'hero' :
-                                include 'pages/hero/hero.php';
-                                break;
-                                case 'hero-tambah':
-                                    include 'pages/hero/tambah.php';
-                                    break;
-                                    case 'hero-update':
-                                        include 'pages/hero/update.php';
-                                        break;
-                                // portofolio page
-                                case 'portofolio' :
-                                    include 'pages/portofolio/portofolio.php';
-                                    break;
-                                case 'portofolio-tambah':
-                                    include 'pages/portofolio/tambah.php';
-                                    break ;
-                                    case 'portofolio_update':
-                                    include 'pages/portofolio/update.php';
-                                    break ;
+                    // About page
+                    case 'about':
+                        include 'pages/about/about.php';
+                        break;
+                    case 'about-tambah':
+                        include 'pages/about/tambah.php';
+                        break;
+                    case 'about_update':
+                        include 'pages/about/update.php';
+                        break;
+                    //contact page
+                    case 'contact':
+                        include 'pages/contact/contact.php';
+                        break;
+                    // hero page
+                    case 'hero':
+                        include 'pages/hero/hero.php';
+                        break;
+                    case 'hero-tambah':
+                        include 'pages/hero/tambah.php';
+                        break;
+                    case 'hero-update':
+                        include 'pages/hero/update.php';
+                        break;
+                    // portofolio page
+                    case 'portofolio':
+                        include 'pages/portofolio/portofolio.php';
+                        break;
+                    case 'portofolio-tambah':
+                        include 'pages/portofolio/tambah.php';
+                        break;
+                    case 'portofolio_update':
+                        include 'pages/portofolio/update.php';
+                        break;
+
+                        default:
+                        include 'pages/dashboard.php';
+                        break;
                 }
                 ?>
             </main>
